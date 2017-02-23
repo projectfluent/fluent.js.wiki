@@ -326,3 +326,4 @@ Here's what the real-life example from above could look like:
 
   - Can it cache its `message`?
   - Can it request a fallback from the provider if the `message` doesn't exist? Async?
+  - Perhaps format the message in `componentWillReceiveProps` and store it in the `<LocalizedElement>`'s state?
