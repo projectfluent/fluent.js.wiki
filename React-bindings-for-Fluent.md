@@ -8,7 +8,7 @@ An example FTL file might look like the following:
 
 ```
 hello-world = Hello, world!
-welcome = Welcome, $username.
+welcome = Welcome, { $username }.
 ```
 
 Localizable elements can be wrapped in `LocalizedElement`:
