@@ -318,6 +318,7 @@ Here's what the real-life example from above could look like:
 ## LocalizationProvider
 
   - Should the language negotiation be performed inside or outside of the provider instance?
+
   - `requestMessages` should be renamed to `requestBundles` (?) and return an array of FTL resources.
   - Can the provider accept an array of already fetched messages instead?
 
