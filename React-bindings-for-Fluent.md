@@ -318,7 +318,9 @@ Here's what the real-life example from above could look like:
 ## LocalizationProvider
 
   - Should the language negotiation be performed inside or outside of the provider instance?
-
+      - Maybe split it in two? (Names TBD.)
+          - `<Localization>` exposes synchronous API and passes it down its children via React's `context`.  `<Localization>` instances cannot change their `locales` property.
+          - `<LocalizationProvider>` handles language negotiation and manages `<Localization>` components for each negotiated `locales` array.
   - `requestMessages` should be renamed to `requestBundles` (?) and return an array of FTL resources.
   - Can the provider accept an array of already fetched messages instead?
 
