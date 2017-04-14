@@ -11,23 +11,23 @@ hello-world = Hello, world!
 welcome = Welcome, { $username }.
 ```
 
-Localizable elements can be wrapped in `LocalizedElement`:
+Localizable elements can be wrapped in `Localized`:
 
 ```javascript
-import { LocalizedElement } from 'fluent-react';
+import { Localized } from 'fluent-react';
 
-<LocalizedElement id="hello-world">
+<Localized id="hello-world">
     <p>Hello, world!</p>
-</LocalizedElement>
+</Localized>
 ```
 
 The `id` prop should be the unique identifier of the translation.  Any attributes found in the translation will be applied to the wrapped element. You can also pass arguments to the translation as `$`-prefixed props on
-`LocalizedElement`:
+`Localized`:
 
 ```javascript
-<LocalizedElement id="welcome" $username={name}>
+<Localized id="welcome" $username={name}>
     <p>{'Welcome, { $username }'}</p>
-</LocalizedElement>
+</Localized>
 ```
 
 Notice how in the above example the text content of the `<p>` element is a string expression, not a text node.  It is provided as help for the developer and may be used in the future to extract the source copy. For now, however, it's not used for anything.  See _Extraction_ below for details.
@@ -35,39 +35,56 @@ Notice how in the above example the text content of the `<p>` element is a strin
 It's also possible to pass React elements as arguments to translations:
 
 ```javascript
-<LocalizedElement
+<Localized
     id="welcome"
     $linkA={
         <a href="http://example.com/A">A</a>
     }
     $linkB={
-        <LocalizedElement id="link-to-b">
+        <Localized id="link-to-b">
             <a href="http://example.com/B">B</a>
-        </LocalizedElement>
+        </Localized>
     }>
     <p>{'Click { $linkA } or { $linkB}.'}</p>
-</LocalizedElement>
+</Localized>
 ```
 
-All `<LocalizedElement>` components need access to the central localization store so they can subscribe to it.  The `<LocalizationProvider>` component implements the _provider_ pattern known from Redux.  Taking advantage of React's [context][] feature, it makes the translation store available to all localized elements in the app without passing it explicitly.
+All `<Localized>` components need access to the central localization store so they can subscribe to it.  The `<LocalizationProvider>` component implements the _provider_ pattern known from Redux.  Taking advantage of React's [context][] feature, it makes the translation store available to all localized elements in the app without passing it explicitly.
 
 ```javascript
 import 'fluent-intl-polyfill';
 import negotiateLanguages from 'fluent-langneg';
-import { LocalizationProvide } from 'fluent-react';
+import { MessageContext } from 'fluent';
+import { LocalizationProvider } from 'fluent-react';
+
+const MESSAGES_ALL = {
+    'fr': 'title = Salut le monde !',
+    'en-US': 'title = Hello, world!',
+    'pl': 'title = Witaj świecie!'
+};
+
+export function* generateLocales() {
+    // Choose locales that are best for the user.
+    const locales = negotiateLanguages(
+        navigator.languages,
+        ['fr', 'en-US', 'pl'],
+        { defaultLocale: 'en-US' }
+    );
+
+    for (const locale of locales) {
+        const cx = new MessageContext(locale);
+        cx.addMessages(MESSAGES_ALL[locale]);
+        yield cx;
+    }
+}
 
 ReactDOM.render(
-  <LocalizationProvider
-    locale={negotiateLanguages(navigator.language, ['en-US', 'de'])}
-    requestMessages={requestMessages}
-  >
-    <App />
-  </LocalizationProvider>,
-  document.getElementById('root')
+    <LocalizationProvider locales={generateLocales()}>
+        <App />
+    </LocalizationProvider>,
+    document.getElementById('root')
 );
 ```
-
-`requestMessages` is a function that the developer needs to provide.  It takes a `locale` code and should return a string with FTL messages. It may be async.
 
 Consult the `fluent-react/examples/` directory for examples of how to change languages or integrate with Redux.
 
@@ -80,9 +97,9 @@ Consult the `fluent-react/examples/` directory for examples of how to change lan
 In principle, `fluent-react` works by wrapping localizable elements in a special element which subscribes to a localization store.
 
 ```javascript
-<LocalizedElement id="hello">
+<Localized id="hello">
     <p>Hello, world!</p>
-</LocalizedElement>
+</Localized>
 ```
 
 This allows the developer to use any DOM elements and other React Components. The `id` prop should be the unique identifier of the translation.  Any attributes found in the translation will be applied to the wrapped element, which makes it very easy to localize `<input>` elements with placeholders etc.
@@ -90,20 +107,20 @@ This allows the developer to use any DOM elements and other React Components. Th
 
 ## Passing arguments
 
-You can also pass arguments to the translation as `$`-prefixed props on `LocalizedElement`:
+You can also pass arguments to the translation as `$`-prefixed props on `Localized`:
 
 ```javascript
-<LocalizedElement id="hello" $username={name}>
+<Localized id="hello" $username={name}>
     …
-</LocalizedElement>
+</Localized>
 ```
 
-I chose this approach for three reasons: 1) passing props is very idiomatic in React, 2) it consistent with the syntax used by Fluent, and 3) prefixing allows us to avoid conflicts with props which are recognized by `<LocalizedElement>`: `id`, `ref`, `key` etc.  In the future we might want to add more and this seems like a good way to future-proof the design.  OTOH it makes it harder to just pass an existing object as args.  An alternative would be to have a single `args` props which take an object:
+I chose this approach for three reasons: 1) passing props is very idiomatic in React, 2) it consistent with the syntax used by Fluent, and 3) prefixing allows us to avoid conflicts with props which are recognized by `<Localized>`: `id`, `ref`, `key` etc.  In the future we might want to add more and this seems like a good way to future-proof the design.  OTOH it makes it harder to just pass an existing object as args.  An alternative would be to have a single `args` props which take an object:
 
 ```javascript
-<LocalizedElement id="hello" args={{username: name}}>
+<Localized id="hello" args={{username: name}}>
     …
-</LocalizedElement>
+</Localized>
 ```
 
 
@@ -112,41 +129,41 @@ I chose this approach for three reasons: 1) passing props is very idiomatic in R
 The text content of the wrapped element isn't currently used and serves as visual help for the developer.  In the future it might be used to extract the source copy.  It must be a simple string expression.  For simple translations without interpolations, the following two components yield the same result:
 
 ```javascript
-<LocalizedElement id="hello">
+<Localized id="hello">
     <p>Hello, world!</p>
-</LocalizedElement>
+</Localized>
 ```
 
 ```javascript
-<LocalizedElement id="hello">
+<Localized id="hello">
     <p>{'Hello, world!'}</p>
-</LocalizedElement>
+</Localized>
 ```
 
 For translations with interpolated arguments, only the latter syntax is valid:
 
 ```javascript
-<LocalizedElement id="hello" $username={name}>
+<Localized id="hello" $username={name}>
     <p>{'Hello, { $username }'}</p>
-</LocalizedElement>
+</Localized>
 ```
 
-By putting the text in a simple string expression we're saving React's cycles: `<p>Hello, { name }</p>` would be evaluated by React before being passed to `LocalizedElement` where it would be replaced by the translation.  It also isn't the proper Fluent syntax for this message as external arguments need to be prefixed with a `$` in FTL.  Lastly there's a naming mismatch between the JSX variable `name` and the Fluen argument `username`.
+By putting the text in a simple string expression we're saving React's cycles: `<p>Hello, { name }</p>` would be evaluated by React before being passed to `Localized` where it would be replaced by the translation.  It also isn't the proper Fluent syntax for this message as external arguments need to be prefixed with a `$` in FTL.  Lastly there's a naming mismatch between the JSX variable `name` and the Fluen argument `username`.
 
 Because the text content of the `<p>` element isn't used in the runtime, the following is also valid:
 
 ```javascript
-<LocalizedElement id="hello" $username={name}>
+<Localized id="hello" $username={name}>
     <p />
-</LocalizedElement>
+</Localized>
 ```
 
 As an alternative, there could be an `orig` or `source` prop which takes the source copy:
 
 ```javascript
-<LocalizedElement id="hello" $username={name} orig="Hello, {$name}">
+<Localized id="hello" $username={name} orig="Hello, {$name}">
     <p />
-</LocalizedElement>
+</Localized>
 ```
 
 ### Discussion
@@ -154,14 +171,14 @@ As an alternative, there could be an `orig` or `source` prop which takes the sou
 Is there a way to use regular JSX as localized contents and make the extraction smarter?  Something like the following would look more familiar to React developers:
 
 ```javascript
-<LocalizedElement id="hello" $username={name}>
+<Localized id="hello" $username={name}>
     <p>Hello, { name }</p>
-</LocalizedElement>
+</Localized>
 ```
 
 Putting `<p>Hello, { name }</p>` as the content looks good on paper and it makes it such this content can be used as an ultimate fallback, but it has a number of shortcomings:
 
-  - `{ name }` is evaluated before the localization logic happens.  If you have `<p>Hello, { name.toUpperCase() }</p>`, `toUpperCase` will be called before the element makes it to `<LocalizedElement>`.  `<LocalizedElement>` will then replace the content with the translation and hand it off to React for rendering. So the rendering happens only once but the descendant elements are evaluated nonetheless.
+  - `{ name }` is evaluated before the localization logic happens.  If you have `<p>Hello, { name.toUpperCase() }</p>`, `toUpperCase` will be called before the element makes it to `<Localized>`.  `<Localized>` will then replace the content with the translation and hand it off to React for rendering. So the rendering happens only once but the descendant elements are evaluated nonetheless.
 
   - `{ name }` is not the proper Fluent syntax for this message; it should be `{ $username }`.  It's a coincidence that JSX also uses braces for interpolated expressions.  We could probably solve this by additional logic in the extraction tool.
 
@@ -175,9 +192,9 @@ Putting `<p>Hello, { name }</p>` as the content looks good on paper and it makes
 Right now `fluent-react` doesn't do any sanitization of attributes coming from the translation.
 
 ```javascript
-<LocalizedElement id="link-to-a">
+<Localized id="link-to-a">
     <a href="http://example.com/A">A</a>
-</LocalizedElement>
+</Localized>
 ```
 
 If the translation contains a `href` attribute, it will be applied to the wrapped `<a>`.  This may or may not be desired.
@@ -185,15 +202,15 @@ If the translation contains a `href` attribute, it will be applied to the wrappe
 In the future we might want to allow to specify which attributes can be localized.  We can have good defaults for HTML's DOM, but we'll need more information from the developer when it comes to custom React components.
 
 ```javascript
-<LocalizedElement id="link-to-a" allow-attrs={['href']}>
+<Localized id="link-to-a" allow-attrs={['href']}>
     <a href="http://example.com/A">A</a>
-</LocalizedElement>
+</Localized>
 ```
 
 ```javascript
-<LocalizedElement id="share-button" forbid-attrs={['onClick']}>
+<Localized id="share-button" forbid-attrs={['onClick']}>
     <ShareButton onClick={handleClick}>Share</ShareButton>
-</LocalizedElement>
+</Localized>
 ```
 
 This could also help with extraction: we'd know which props should be extracted and which shouldn't.
@@ -201,7 +218,7 @@ This could also help with extraction: we'd know which props should be extracted 
 
 ## Future plans: Custom wrappers
 
-`<LocalizedElement>` can be wrapped by the users of the library to create element-specific wrappers:
+`<Localized>` can be wrapped by the users of the library to create element-specific wrappers:
 
 ```javascript
 <LocalizedP id="hello" />
@@ -232,7 +249,7 @@ Given the following traditional HTML, how might we localize it with `fluent-reac
 </p>
 ```
 
-As explained in the README, it's already possible to localize this in `fluent-react` by passing the `<OutboundLink>` elements as arguments to the translation.  If the links text content or `title` attributes need to be localized, you can wrap them in `<LocalizedElement>` before passing as args. This approach works but requires the creation of additional translation identifiers.
+As explained in the README, it's already possible to localize this in `fluent-react` by passing the `<OutboundLink>` elements as arguments to the translation.  If the links text content or `title` attributes need to be localized, you can wrap them in `<Localized>` before passing as args. This approach works but requires the creation of additional translation identifiers.
 
 Can we devise something similar to [L20n's DOM overlays][]?
 
@@ -246,14 +263,14 @@ If the translation includes HTML-like tags, we could parse it using the `<templa
 </LocalizedOverlay>
 ```
 
-The HTML parser is very understanding and correctly creates elements that it doesn't know about.  Alternatively, we could use `<LocalizedElement>` with a special `overlay` prop or maybe we could infer from the children if we need to run the overlay logic.
+The HTML parser is very understanding and correctly creates elements that it doesn't know about.  Alternatively, we could use `<Localized>` with a special `overlay` prop or maybe we could infer from the children if we need to run the overlay logic.
 
 ```javascript
-<LocalizedElement id="hello" $username={name} overlay={true}>
+<Localized id="hello" $username={name} overlay={true}>
     <p>
         <a href />
     </p>
-</LocalizedElement>
+</Localized>
 ```
 
 [L20n's DOM overlays]: https://github.com/l20n/spec/blob/master/dom-overlays.markdown
@@ -290,17 +307,17 @@ This is hard because the overlaid elements would normally be interpolated into t
   3. Source copy is a prop.
 
     ```javascript
-    <LocalizedElement id="hello" $username={name} orig="Hello <a>{ $username }</a>">
+    <Localized id="hello" $username={name} orig="Hello <a>{ $username }</a>">
         <p>
             <a href />
         </p>
-    </LocalizedElement>
+    </Localized>
     ```
 
 Here's what the real-life example from above could look like:
 
 ```javascript
-<LocalizedElement id="about-bound-terms">
+<Localized id="about-bound-terms">
     <p>
         {`
             By using our product, you are bound by
@@ -311,17 +328,17 @@ Here's what the real-life example from above could look like:
         <OutboundLink to="https://www.google.com/intl/en/policies/terms" target="_blank" />
         <OutboundLink to="https://www.google.com/policies/privacy" target="_blank" />
     </p>
-</LocalizedElement>
+</Localized>
 ```
 
 
 ## LocalizationProvider
 
-  - Should it accept an _array_ of messages to support `Localizations` with multiple files? Or can we leave it up to the developer to concatenate them first?
+  - In order to support async fallback we need `locales` to be an async iterable which in turn requires a differnet syntax in `getMessageContext`: `for await (… of …)`. We might end up with a separate class, `AsyncLocalization` in order to support this.
 
 
-## LocalizedElement
+## Localized
 
   - Can it cache its `message`?
   - Can it request a fallback from the provider if the `message` doesn't exist? Async?
-  - Perhaps format the message in `componentWillReceiveProps` and store it in the `<LocalizedElement>`'s state?
+  - Perhaps format the message in `componentWillReceiveProps` and store it in the `<Localized>`'s state?
