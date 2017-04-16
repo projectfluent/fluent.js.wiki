@@ -63,15 +63,15 @@ const MESSAGES_ALL = {
     'pl': 'title = Witaj świecie!'
 };
 
-export function* generateLocales() {
+export function* generateMessages(userLocales) {
     // Choose locales that are best for the user.
-    const locales = negotiateLanguages(
-        navigator.languages,
+    const currentLocales = negotiateLanguages(
+        userLocales,
         ['fr', 'en-US', 'pl'],
         { defaultLocale: 'en-US' }
     );
 
-    for (const locale of locales) {
+    for (const locale of currentLocales) {
         const cx = new MessageContext(locale);
         cx.addMessages(MESSAGES_ALL[locale]);
         yield cx;
@@ -79,7 +79,7 @@ export function* generateLocales() {
 }
 
 ReactDOM.render(
-    <LocalizationProvider locales={generateLocales()}>
+    <LocalizationProvider messages={generateMessages(navigator.languages)}>
         <App />
     </LocalizationProvider>,
     document.getElementById('root')
@@ -334,7 +334,7 @@ Here's what the real-life example from above could look like:
 
 ## LocalizationProvider
 
-  - In order to support async fallback we need `locales` to be an async iterable which in turn requires a differnet syntax in `getMessageContext`: `for await (… of …)`. We might end up with a separate class, `AsyncLocalization` in order to support this.
+  - In order to support async fallback we need `messages` to be an async iterable which in turn requires a different syntax in `getMessageContext`: `for await (… of …)`. We might end up with a separate class, `AsyncLocalization` in order to support this.
 
 
 ## Localized
