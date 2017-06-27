@@ -1,6 +1,6 @@
 `fluent-react` provides React bindings for Project Fluent, a localization framework designed to unleash the expressive power of the natural language.
 
-`fluent-react` takes advantage of React's Components system and the virtual DOM.  Translations are stored using the Fluent syntax ([FTL](http://projectfluent.io/fluent/guide)) and exposed to `Localized` components via the _provider_ pattern.
+`fluent-react` takes advantage of React's Components system and the virtual DOM.  Translations are stored using the Fluent syntax ([FTL](http://projectfluent.io/fluent/guide)) and exposed to [`Localized`](https://github.com/projectfluent/fluent.js/wiki/fluent%E2%80%90react:-The-Localized-Component) components via the _provider_ pattern.
 
 An example FTL file might look like the following:
 
@@ -12,7 +12,7 @@ welcome = Welcome, { $username }.
 
 ## Wrapped components
 
-In principle, `fluent-react` works by wrapping localizable elements in a special element which subscribes to a localization store.
+In principle, `fluent-react` works by wrapping localizable elements in [`Localized`](https://github.com/projectfluent/fluent.js/wiki/fluent%E2%80%90react:-The-Localized-Component), a special element which subscribes to a localization store.
 
 ```javascript
 <Localized id="hello">
@@ -24,11 +24,9 @@ This allows the developer to use any DOM elements and other React Components. Th
 
 All `<Localized>` components need access to an instance of the `Localization`
 class, the central localization store to which they subscribe.  The
-`<LocalizationProvider>` component implements the _provider_ pattern known from
-Redux.  Taking advantage of React's [context][] feature, it makes translations
-available to all localized elements in the app without passing them explicitly.
+[`<LocalizationProvider>`](https://github.com/projectfluent/fluent.js/wiki/fluent%E2%80%90react:-LocalizationProvider) component implements the _provider_ pattern known from
+Redux.  Taking advantage of React's [context](https://facebook.github.io/react/docs/context.html) feature, it makes translations available to all localized elements in the app without passing them explicitly.
 
-[context]: https://facebook.github.io/react/docs/context.html
 
 ## A complete example
 
