@@ -1,3 +1,5 @@
+# fluent‐react: The Localized Component
+
 Localizable elements can be wrapped in the `Localized` component:
 
 ```javascript
