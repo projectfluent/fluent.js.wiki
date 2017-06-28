@@ -1,6 +1,4 @@
-# fluent‐react: The Localized Component
-
-Localizable elements can be wrapped in the `Localized` component:
+In `fluent-react`, localizable elements can be wrapped in the `Localized` component:
 
 ```javascript
 import { Localized } from 'fluent-react';
@@ -10,10 +8,7 @@ import { Localized } from 'fluent-react';
 </Localized>
 ```
 
-The `id` prop should be the unique identifier of the translation.  [Attributes
-defined in the translation][attrs] will be applied to the wrapped element.
-
-[attrs]: http://projectfluent.io/fluent/guide/attributes.html
+The `id` prop should be the unique identifier of the translation.  [Attributes defined in the translation](http://projectfluent.io/fluent/guide/attributes.html) will be applied to the wrapped element.
 
 ```
 type-name
@@ -31,8 +26,7 @@ type-name
 </Localized>
 ```
 
-You can also pass arguments to the translation as `$`-prefixed props on
-`Localized`:
+You can also pass arguments to the translation as `$`-prefixed props on `Localized`:
 
 ```javascript
 <Localized id="welcome" $username={name}>
@@ -40,10 +34,7 @@ You can also pass arguments to the translation as `$`-prefixed props on
 </Localized>
 ```
 
-It's recommended that the contents of the wrapped component be a string
-expression.  The string will be used as the ultimate fallback if no translation
-is available.  It also makes it easy to grep for strings in the source code.
-In the future, it may be used for [automatic extraction of source copy](https://github.com/projectfluent/fluent.js/wiki/fluent%E2%80%90react:-Future-Plans#future-plans-extraction).
+It's recommended that the contents of the wrapped component be a string expression.  The string will be used as the ultimate fallback if no translation is available.  It also makes it easy to grep for strings in the source code. In the future, it may be used for [automatic extraction of source copy](https://github.com/projectfluent/fluent.js/wiki/React-Bindings-Discussion#future-plans-extraction).
 
 It's also possible to pass React elements as arguments to translations:
 
