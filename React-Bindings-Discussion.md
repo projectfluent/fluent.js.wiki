@@ -1,3 +1,5 @@
+This page lists a number of ideas for improvements and future plans for `fluent-react`.
+
 ## Future plans: Extraction
 
 The text content of the wrapped element isn't currently used and serves as visual help for the developer.  In the future it might be used to extract the source copy.  It must be a simple string expression.  For simple translations without interpolations, the following two components yield the same result:
