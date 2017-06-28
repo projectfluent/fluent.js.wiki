@@ -1,6 +1,6 @@
 `fluent-react` provides React bindings for Project Fluent, a localization framework designed to unleash the expressive power of the natural language.
 
-Together with other `fluent-*` packages and a little bit of glue code, `fluent-react` is meant to be a complete yet flexible solution to localizing React apps.  `fluent-react` takes advantage of React's Components system and the virtual DOM.  Translations are defined using the Fluent syntax (FTL) and exposed to [`Localized`](https://github.com/projectfluent/fluent.js/wiki/fluent%E2%80%90react:-The-Localized-Component) components via [`<LocalizationProvider>`](https://github.com/projectfluent/fluent.js/wiki/fluent%E2%80%90react:-LocalizationProvider).
+Together with other `fluent-*` packages and a little bit of glue code, `fluent-react` is meant to be a complete yet flexible solution to localizing React apps.  `fluent-react` takes advantage of React's Components system and the virtual DOM.  Translations are defined using the Fluent syntax (FTL) and exposed to [[Localized]] components via [[LocalizationProvider]].
 
 
 ## The Fluent Syntax
@@ -21,7 +21,7 @@ Learn more about the syntax by reading the [Fluent Syntax Guide](http://projectf
 
 1. negotiates the best language for the user; you can use `fluent-langneg` for this,
 2. fetches the translation files; you can bundle some translations with the app for sync access or load them asynchronously,
-3. creates an iterable of `MessageContext` instances; `MessageContext` is a class responsible for parsing and formatting translations; it is provided by the `fluent` package.  This iterable then needs to be passed as the `messages` prop to the [`LocalizationProvider`](https://github.com/projectfluent/fluent.js/wiki/fluent%E2%80%90react:-LocalizationProvider).
+3. creates an iterable of `MessageContext` instances; `MessageContext` is a class responsible for parsing and formatting translations; it is provided by the `fluent` package.  This iterable then needs to be passed as the `messages` prop to the [[LocalizationProvider]].
 
 This setup allows the most flexibility when it comes to storing and loading user language preferences and translations on runtime. 
 
@@ -32,7 +32,7 @@ In most of the cases you'll want to install the following packages:
 
 ## Wrapped components
 
-In principle, `fluent-react` works by wrapping localizable elements in [`Localized`](https://github.com/projectfluent/fluent.js/wiki/fluent%E2%80%90react:-The-Localized-Component), a special element which subscribes to a localization store.
+In principle, `fluent-react` works by wrapping localizable elements in [[Localized]], a special element which subscribes to a localization store.
 
 ```javascript
 <Localized id="hello">
@@ -40,14 +40,14 @@ In principle, `fluent-react` works by wrapping localizable elements in [`Localiz
 </Localized>
 ```
 
-This allows the developer to use any DOM elements and other React Components. The `id` prop should be the unique identifier of the translation. You can also pass arguments to the translation (strings, numbers, dates and React elements).  See the documentation of the [`Localized` component](https://github.com/projectfluent/fluent.js/wiki/fluent%E2%80%90react:-The-Localized-Component) for more information and examples.
+This allows the developer to use any DOM elements and other React Components. The `id` prop should be the unique identifier of the translation. You can also pass arguments to the translation (strings, numbers, dates and React elements).  See the documentation of the [[Localized]] component for more information and examples.
 
 
-## The LocalizationProvider
+## LocalizationProvider
 
-All `<Localized>` components need access to an instance of the `Localization` class, the central localization store to which they subscribe.  The [`<LocalizationProvider>`](https://github.com/projectfluent/fluent.js/wiki/fluent%E2%80%90react:-LocalizationProvider) component implements the _provider_ pattern known from Redux to make translations available to all localized elements in the app without passing them explicitly.
+All `<Localized>` components need access to an instance of the `Localization` class, the central localization store to which they subscribe.  The [[LocalizationProvider]] component implements the _provider_ pattern known from Redux to make translations available to all localized elements in the app without passing them explicitly.
 
-Sometimes it's useful to imperatively retrieve a translation rather than rely on the declarative `<Localized />` API. Good examples of this are the `window.alert` and `window.confirm` functions.  It's possible to connect any component to its enclosing `LocalizationProvider` using the [`withLocalization`](https://github.com/projectfluent/fluent.js/wiki/fluent%E2%80%90react:-The-withLocalization-decorator) higher-order component (HOC).
+Sometimes it's useful to imperatively retrieve a translation rather than rely on the declarative `<Localized />` API. Good examples of this are the `window.alert` and `window.confirm` functions.  It's possible to connect any component to its enclosing `LocalizationProvider` using the [[withLocalization]] higher-order component (HOC).
 
 
 ## A complete example
