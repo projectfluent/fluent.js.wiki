@@ -40,9 +40,14 @@ In principle, `fluent-react` works by wrapping localizable elements in [`Localiz
 </Localized>
 ```
 
-This allows the developer to use any DOM elements and other React Components. The `id` prop should be the unique identifier of the translation.
+This allows the developer to use any DOM elements and other React Components. The `id` prop should be the unique identifier of the translation. You can also pass arguments to the translation (strings, numbers, dates and React elements).  See the documentation of the [`Localized` component](https://github.com/projectfluent/fluent.js/wiki/fluent%E2%80%90react:-The-Localized-Component) for more information and examples.
 
-All `<Localized>` components need access to an instance of the `Localization` class, the central localization store to which they subscribe.  The [`<LocalizationProvider>`](https://github.com/projectfluent/fluent.js/wiki/fluent%E2%80%90react:-LocalizationProvider) component implements the _provider_ pattern known from Redux.  Taking advantage of React's [context](https://facebook.github.io/react/docs/context.html) feature, it makes translations available to all localized elements in the app without passing them explicitly.
+
+## The LocalizationProvider
+
+All `<Localized>` components need access to an instance of the `Localization` class, the central localization store to which they subscribe.  The [`<LocalizationProvider>`](https://github.com/projectfluent/fluent.js/wiki/fluent%E2%80%90react:-LocalizationProvider) component implements the _provider_ pattern known from Redux to make translations available to all localized elements in the app without passing them explicitly.
+
+Sometimes it's useful to imperatively retrieve a translation rather than rely on the declarative `<Localized />` API. Good examples of this are the `window.alert` and `window.confirm` functions.  It's possible to connect any component to its enclosing `LocalizationProvider` using the [`withLocalization`](https://github.com/projectfluent/fluent.js/wiki/fluent%E2%80%90react:-The-withLocalization-decorator) higher-order component (HOC).
 
 
 ## A complete example
@@ -53,12 +58,17 @@ import negotiateLanguages from 'fluent-langneg';
 import { MessageContext } from 'fluent';
 import { LocalizationProvider } from 'fluent-react';
 
+// Store all translations as a simple object which is available 
+// synchronously and bundled with the rest of the code.
 const MESSAGES_ALL = {
-    'fr': 'title = Salut le monde !',
-    'en-US': 'title = Hello, world!',
-    'pl': 'title = Witaj świecie!'
+    'fr': 'hello = Salut le monde !',
+    'en-US': 'hello = Hello, world!',
+    'pl': 'hello = Witaj świecie!'
 };
 
+// A generator function responsible for building the sequence 
+// of MessageContext instances in the order of user's language
+// preferences.
 function* generateMessages(userLocales) {
     // Choose locales that are best for the user.
     const currentLocales = negotiateLanguages(
@@ -76,7 +86,11 @@ function* generateMessages(userLocales) {
 
 ReactDOM.render(
     <LocalizationProvider messages={generateMessages(navigator.languages)}>
-        <App />
+        <div>
+            <Localized id="hello">
+                <h1>Hello, world!</h1>
+            </Localized>
+        </div>
     </LocalizationProvider>,
     document.getElementById('root')
 );
