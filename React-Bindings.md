@@ -45,7 +45,7 @@ This allows the developer to use any DOM elements and other React Components. Th
 
 ## LocalizationProvider
 
-All `<Localized>` components need access to an instance of the `Localization` class, the central localization store to which they subscribe.  The [[LocalizationProvider]] component implements the _provider_ pattern known from Redux to make translations available to all localized elements in the app without passing them explicitly.
+All `<Localized>` components need access to a translation store to which they subscribe.  The [[LocalizationProvider]] component implements the _provider_ pattern known from Redux to make translations available to all localized elements in the app without passing them explicitly. It expects a single prop, `messages`, which should be an iterable of `MessageContext` instance in the order of user's language preferences.
 
 Sometimes it's useful to imperatively retrieve a translation rather than rely on the declarative `<Localized />` API. Good examples of this are the `window.alert` and `window.confirm` functions.  It's possible to connect any component to its enclosing `LocalizationProvider` using the [[withLocalization]] higher-order component (HOC).
 
