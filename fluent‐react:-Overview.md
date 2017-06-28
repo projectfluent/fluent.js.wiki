@@ -1,24 +1,29 @@
 `fluent-react` provides React bindings for Project Fluent, a localization framework designed to unleash the expressive power of the natural language.
 
-Together with other `fluent-*` packages, `fluent-react` is meant to be a complete solution to localizing React apps.  `fluent-react` takes advantage of React's Components system and the virtual DOM.  Translations are defined using the Fluent syntax ([FTL](http://projectfluent.io/fluent/guide)) and exposed to [`Localized`](https://github.com/projectfluent/fluent.js/wiki/fluent%E2%80%90react:-The-Localized-Component) components via [`<LocalizationProvider>`](https://github.com/projectfluent/fluent.js/wiki/fluent%E2%80%90react:-LocalizationProvider).
+Together with other `fluent-*` packages and a little bit of glue code, `fluent-react` is meant to be a complete yet flexible solution to localizing React apps.  `fluent-react` takes advantage of React's Components system and the virtual DOM.  Translations are defined using the Fluent syntax (FTL) and exposed to [`Localized`](https://github.com/projectfluent/fluent.js/wiki/fluent%E2%80%90react:-The-Localized-Component) components via [`<LocalizationProvider>`](https://github.com/projectfluent/fluent.js/wiki/fluent%E2%80%90react:-LocalizationProvider).
 
-An example FTL file might look like the following:
+
+## The Fluent Syntax
+
+FTL is a localization file format used for describing translation resources.  FTL stands for _Fluent Translation List_.  FTL is designed to be simple to read, but at the same time allows to represent complex concepts from natural languages like gender, plurals, conjugations, and others.  An example FTL file might look like the following:
 
 ```
 hello-world = Hello, world!
 welcome = Welcome, { $username }.
 ```
 
-There are many approaches to loading translations on runtime. For the sake of flexibility, you'll need to write code which:
-
-1. negotiates the best language for the user; you can use `fluent-langneg` for this,
-2. fetches the translation files; you can bundle some translations with the app for sync access or load them asynchronously,
-3. creates a sequence of `MessageContext` instances; `MessageContext` is a proposed class is provided by the `fluent` package
-
-This sequence then needs to be passed as the `messages` prop to the [`LocalizationProvider`](https://github.com/projectfluent/fluent.js/wiki/fluent%E2%80%90react:-LocalizationProvider).
+Learn more about the syntax by reading the [Fluent Syntax Guide](http://projectfluent.io/fluent/guide/).  An online editor is also available at the [Fluent Playground](http://projectfluent.io/play/).
 
 
 ## Getting Started
+
+`fluent-react` alone is only responsible for displaying translated components in your React app.  For a complete solution, you'll need to write code which:
+
+1. negotiates the best language for the user; you can use `fluent-langneg` for this,
+2. fetches the translation files; you can bundle some translations with the app for sync access or load them asynchronously,
+3. creates an iterable of `MessageContext` instances; `MessageContext` is a class responsible for parsing and formatting translations; it is provided by the `fluent` package.  This iterable then needs to be passed as the `messages` prop to the [`LocalizationProvider`](https://github.com/projectfluent/fluent.js/wiki/fluent%E2%80%90react:-LocalizationProvider).
+
+This setup allows the most flexibility when it comes to storing and loading user language preferences and translations on runtime. 
 
 In most of the cases you'll want to install the following packages:
 
