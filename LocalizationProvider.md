@@ -57,7 +57,7 @@ following three areas:
    account for the purpose of the language negotiation, as well as how exactly
    it's being done (we recommend [fluent-langneg][]),
  - custom extensions - the developer can pass options to the `MessageContext`
-   constructor to configure its bahavior or to define functions available to
+   constructor to configure its behavior or to define functions available to
    translations.
 
 In the future we might end up providing ready-made generators of the `messages` iterable for the most common scenarios.
