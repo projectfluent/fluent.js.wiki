@@ -26,7 +26,7 @@ For translations with interpolated arguments, only the latter syntax is valid:
 
 By putting the text in a simple string expression we're saving React's cycles: `<p>Hello, { name }</p>` would be evaluated by React before being passed to `Localized` where it would be replaced by the translation.  It also isn't the proper Fluent syntax for this message as external arguments need to be prefixed with a `$` in FTL.  Lastly there's a naming mismatch between the JSX variable `name` and the Fluent argument `username`.
 
-Because the text content of the `<p>` element isn't used in the runtime, the following is also valid:
+Because the text content of the `<p>` element isn't used at runtime, the following is also valid:
 
 ```javascript
 <Localized id="hello" $username={name}>
@@ -52,11 +52,11 @@ Is there a way to use regular JSX as localized contents and make the extraction 
 </Localized>
 ```
 
-Putting `<p>Hello, { name }</p>` as the content looks good on paper and it makes it such this content can be used as an ultimate fallback, but it has a number of shortcomings:
+Putting `<p>Hello, { name }</p>` as the content looks good on paper and it makes it such that this content can be used as an ultimate fallback, but it has a number of shortcomings:
 
   - `{ name }` is evaluated before the localization logic happens.  If you have `<p>Hello, { name.toUpperCase() }</p>`, `toUpperCase` will be called before the element makes it to `<Localized>`.  `<Localized>` will then replace the content with the translation and hand it off to React for rendering. So the rendering happens only once but the descendant elements are evaluated nonetheless.
 
-  - `{ name }` is not the proper Fluent syntax for this message; it should be `{ $username }`.  It's a coincidence that JSX also uses braces for interpolated expressions.  We could probably solve this by additional logic in the extraction tool.
+  - `{ name }` is not the proper Fluent syntax for this message; it should be `{ $username }`.  It's a coincidence that JSX also uses braces for interpolated expressions.  We could probably solve this with additional logic in the extraction tool.
 
   - If the message needs plurals in the source language, you can't express them in JSX, and you need the Fluent syntax.  Same with variables which need to be passed through Fluent's number or date formatting.  These could be special-cases that require the use of simple string expressions.
 
@@ -125,7 +125,7 @@ Given the following traditional HTML, how might we localize it with `fluent-reac
 </p>
 ```
 
-As explained in the README, it's already possible to localize this in `fluent-react` by passing the `<OutboundLink>` elements as arguments to the translation.  If the links text content or `title` attributes need to be localized, you can wrap them in `<Localized>` before passing as args. This approach works but requires the creation of additional translation identifiers.
+As explained in the README, it's already possible to localize this in `fluent-react` by passing the `<OutboundLink>` elements as arguments to the translation.  If the links' text content or `title` attributes need to be localized, you can wrap them in `<Localized>` before passing them as args. This approach works but requires the creation of additional translation identifiers.
 
 Can we devise something similar to [L20n's DOM overlays][]?
 
