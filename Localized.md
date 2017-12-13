@@ -36,20 +36,18 @@ You can also pass arguments to the translation as `$`-prefixed props on `Localiz
 
 It's recommended that the contents of the wrapped component be a string expression.  The string will be used as the ultimate fallback if no translation is available.  It also makes it easy to grep for strings in the source code. In the future, it may be used for [automatic extraction of source copy](https://github.com/projectfluent/fluent.js/wiki/React-Bindings-Discussion#future-plans-extraction).
 
-It's also possible to pass React elements as arguments to translations:
+Translations can include simple HTML markup. `fluent-react` will match them with props to `<Localized>`. If the prop is a React element, its content will be replaced by the localizable content found in the markup the translation. This mechanism is called [[Overlays]].
 
 ```javascript
 <Localized
-    id="welcome"
-    $linkA={
-        <a href="http://example.com/A">A</a>
+    id="create-account"
+    confirm={
+        <button onClick={createAccount}></button>
     }
-    $linkB={
-        <Localized id="link-to-b">
-            <a href="http://example.com/B">B</a>
-        </Localized>
+    cancel={
+        <Link to="/"></Link>
     }>
-    <p>{'Click { $linkA } or { $linkB}.'}</p>
+    <p>{'<confirm>Create account</confirm> or <cancel>go back</cancel>.'}</p>
 </Localized>
 ```
 
