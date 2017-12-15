@@ -12,7 +12,7 @@ hello-world = Hello, world!
 welcome = Welcome, { $username }.
 ```
 
-Learn more about the syntax by reading the [Fluent Syntax Guide](http://projectfluent.io/fluent/guide/).  An online editor is also available at the [Fluent Playground](http://projectfluent.io/play/).
+Learn more about the syntax by reading the [Fluent Syntax Guide](http://projectfluent.org/fluent/guide/).  An online editor is also available at the [Fluent Playground](http://projectfluent.org/play/).
 
 
 ## Getting Started

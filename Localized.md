@@ -8,7 +8,7 @@ import { Localized } from 'fluent-react';
 </Localized>
 ```
 
-The `id` prop should be the unique identifier of the translation.  [Attributes defined in the translation](http://projectfluent.io/fluent/guide/attributes.html) will be applied to the wrapped element.
+The `id` prop should be the unique identifier of the translation.  [Attributes defined in the translation](http://projectfluent.org/fluent/guide/attributes.html) will be applied to the wrapped element.
 
 ```
 type-name
