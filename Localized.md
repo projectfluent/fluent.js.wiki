@@ -8,7 +8,7 @@ import { Localized } from 'fluent-react';
 </Localized>
 ```
 
-The `id` prop should be the unique identifier of the translation.  [Attributes defined in the translation](http://projectfluent.org/fluent/guide/attributes.html) will be applied to the wrapped element.
+The `id` prop should be the unique identifier of the translation.  [Attributes defined in the translation](http://projectfluent.org/fluent/guide/attributes.html) will be applied to the wrapped element only if the `attrs` prop is defined. `attrs` should be an object with attribute names as keys and booleans as values. By default, if `attrs` is not passed, no attributes will be set.
 
 ```
 type-name
@@ -16,7 +16,7 @@ type-name
 ```
 
 ```javascript
-<Localized id="type-name">
+<Localized id="type-name" attrs={{placeholder: true}}>
     <input
         type="text"
         placeholder="Your name"
