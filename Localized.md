@@ -11,7 +11,7 @@ import { Localized } from 'fluent-react';
 The `id` prop should be the unique identifier of the translation.  [Attributes defined in the translation](http://projectfluent.org/fluent/guide/attributes.html) will be applied to the wrapped element only if the `attrs` prop is defined. `attrs` should be an object with attribute names as keys and booleans as values. By default, if `attrs` is not passed, no attributes will be set.
 
 ```
-type-name
+type-name =
     .placeholder = Your name
 ```
 
@@ -56,12 +56,12 @@ Using `<Localized>` makes your code more declarative. `fluent-react` will automa
 The declarative nature of `<Localized>` synergizes well with other declarative components. For instance, it's easy to localize the document's title by combining [`react-document-title`](https://github.com/gaearon/react-document-title) and `<Localized>`.
 
 ```
-document
+document =
     .title = Welcome
 ```
 
 ```js
-<Localized id="document">
+<Localized id="document" attrs={{title: true}}>
     <DocumentTitle>
         …
     </DocumentTitle>
