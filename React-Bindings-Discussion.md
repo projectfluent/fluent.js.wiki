@@ -62,36 +62,6 @@ Putting `<p>Hello, { name }</p>` as the content looks good on paper and it makes
 
   - It may be misleading: it's regular JSX so developers might be tempted to put more logic in it; think `{items.map(item => <MyItem>{item}</MyItem>) }`.
 
-
-## Future plans: Safe attributes
-
-Right now `fluent-react` doesn't do any sanitization of attributes coming from the translation.
-
-```javascript
-<Localized id="link-to-a">
-    <a href="http://example.com/A">A</a>
-</Localized>
-```
-
-If the translation contains a `href` attribute, it will be applied to the wrapped `<a>`.  This may or may not be desired.
-
-In the future we might want to allow to specify which attributes can be localized.  We can have good defaults for HTML's DOM, but we'll need more information from the developer when it comes to custom React components.
-
-```javascript
-<Localized id="link-to-a" allow-attrs={['href']}>
-    <a href="http://example.com/A">A</a>
-</Localized>
-```
-
-```javascript
-<Localized id="share-button" forbid-attrs={['onClick']}>
-    <ShareButton onClick={handleClick}>Share</ShareButton>
-</Localized>
-```
-
-This could also help with extraction: we'd know which props should be extracted and which shouldn't.
-
-
 ## Future plans: Custom wrappers
 
 `<Localized>` can be wrapped by the users of the library to create element-specific wrappers:
