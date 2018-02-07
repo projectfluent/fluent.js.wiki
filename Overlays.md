@@ -1,4 +1,4 @@
-_This page is about a feature of `fluent-react` which hasn't been released yet. It landed in [#101](https://github.com/projectfluent/fluent.js/pull/101) and is currently only available on master._
+_This page is about a feature of `fluent-react` 0.6.0._
 
 Translations in Fluent can include simple HTML markup. `fluent-react` will match them with props to `<Localized>`. If the prop is a React element, its content will be replaced by the localizable content found in the markup the translation.
 
