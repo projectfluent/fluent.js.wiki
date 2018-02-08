@@ -1,4 +1,4 @@
-Individual Fluent packages are available on npm under their names.
+Individual Fluent packages are available on npm under their names.  On this page, `package-name` is used as a placeholder for the actual name. In practice, it will be `fluent`, `fluent-syntax`, `fluent-react` etc.
 
 ### Setup
 
