@@ -6,21 +6,24 @@ To publish new versions, log in to npm with `npm login`.
 
 ### Publishing new versions
 
+ 1. Change the current directory.
+
+        $ cd package-name
+
  1. Update `package.json` and `CHANGELOG.md`.
- 2. Commit and push:
+ 1. Commit and push.
 
         $ git commit -m "package-name X.Y.X"
         $ git push
 
- 3. [Draft a new release](https://github.com/projectfluent/fluent.js/releases/new) on GitHub.
+ 1. [Draft a new release](https://github.com/projectfluent/fluent.js/releases/new) on GitHub.
 
     - Use `package-name@X.Y.Z` for the tag name.
     - Use `package-name X.Y.Z (Month DD, YYYY)` for the release title.
     - Copy the relevant part of the CHANGELOG.
     - Check the pre-release checkbox.
 
- 4. Publish:
+ 1. Publish (still in the `package-name` directory).
 
-        $ cd package-name
         $ make clean && make dist
         $ npm publish
