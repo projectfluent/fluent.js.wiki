@@ -27,3 +27,7 @@ To publish new versions, log in to npm with `npm login`.
 
         $ make clean && make dist
         $ npm publish
+
+ 1. (Only if publishing an older version from a branch) Add the `latest` tag to the latest mainline version. For instance, if publishing a `0.4.x` version, make sure the newest `0.6.x` version is tagged as `latest`:
+
+        $  npm dist-tag add fluent@0.6.3 latest
