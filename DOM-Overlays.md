@@ -1,97 +1,109 @@
-_This page is about a feature of `fluent-dom` 0.1.0._
-
-##  Localization of DOM Fragments
+_This page is about a feature of `fluent-dom` 0.2.0._
 
 When localizing an HTML document you're likely to encounter two scenarios where the DOM elements may appear in translations:
 
-### Mixed fragments
+  - _Text-level elements_. Localizers may want to use some HTML markup to make the translation correct according to the rules of grammar and spelling. For instance, `<em>` may be used for words borrowed from foreign languages, `<sup>` may be used for ordinals or abbreviations, etc.
 
-A common example of a localizable phrase in HTML is a case where a link is present in the sentence:
+  - _Functional elements_. Developers may want to pass elements as arguments to the translation and create rich language-agnostic UIs. For instance, they may define an `<img>` element which should be placed inline inside of the translation. Each language will need to decide where exactly the <img> should go.
 
-```html
-<span>Click <a href="https://www.mozilla.org">here</a> to learn more.</span>
+`fluent-dom` features a secure overlay logic which:
+
+  - allows localizers to use some safe text-level markup in translations, and
+  - allows developers to pass functional elements as arguments to translations.
+
+## Text-Level Elements
+
+Text-level elements such as `<em>`, `<strong>` and `<sup>`, are considered safe and are in fact often required to build correct translations. `fluent-dom` always allows these elements to be present in translations. No further nesting is allowed and all attributes defined on these text-level elements are sanitized using a well-defined list of safe attributes.
+
+```properties
+ordinals = 1<sup>st</sup>, 2<sup>nd</sup>, 3<sup>rd</sup>, and so on.
 ```
 
-### Localizable elements
+The list of text-level elements is defined by the HTML specification in [§4.5. Text-level semantics](https://www.w3.org/TR/html52/textlevel-semantics.html). `fluent-dom` allows almost all of them by default, with the exception of `<a>` (which doesn't make much sense without `href`) and `<ruby>`, `<rt>` and `<rp>` (which require nesting).
 
-This is a class of elements in HTML which are called [Text Level Semantics](https://html.spec.whatwg.org/multipage/text-level-semantics.html). Those are elements that are safe to be added by a localizer and are often required to build correct translations.
+## Functional Elements
 
-A good example of such an element is `<sup></sup>` used in french honorifics. An English phrase `Ms. Fortier` will likely be translated to French as `M<sup>me</sup> Fortier`.
-In order to handle that, the translation must be allowed to inject some HTML elements.
+Developers may also put child elements (both text-level and others) inside of the element which is the target of the translation. These child elements must be annotated with the `data-l10n-name` attribute. `fluent-dom` will look for corresponding child elements defined by the translation and clone them into the final translated result. The cloning preserves functional attributes defined in the source (`href`, `class`, `src`) but destroys any event listeners attached to the child element. Safe attributes found on the matching child element from the translation will be copied to the resulting child.
 
-## Solution
-
-`fluent-dom` supports a safe overlay mechanism which allows localizations to mix HTML into the translation and match it to source fragments.
-
-### Example 1:
+### `<img>` Example
 
 ```html
-<span data-l10n-id="key1">
-  <a href="https://www.mozilla.org" />
+<p data-l10n-id="hello-icon">
+    <img data-l10n-name="world" src="world.png">
+</p>
+```
+```properties
+hello-icon = Hello, <img data-l10n-name="world" alt="world">!
+```
+
+Result:
+
+```html
+<p data-l10n-id="hello-icon">
+    Hello, <img data-l10n-name="world" alt="world" src="world.png">!
+</p>
+```
+
+### `<a>` Example
+
+```html
+<span data-l10n-id="privacy-note">
+  <a href="https://www.mozilla.org/privacy" />
 </span>
 ```
 
 ```properties
-key1 = Click <a title="Home page">here</a> to learn more.
+privacy-note = Read our <a title="Privacy Policy">privacy policy</a>.
 ```
 
 will produce:
 
 ```html
-<span data-l10n-id="key1">
-  Click <a href="https://www.mozilla.org" title="Home page">here</a> to learn more.
+<span data-l10n-id="privacy-note">
+  Read our <a href="https://www.mozilla.org/privacy" title="Privacy Policy">privacy policy</a>.
 </span>
-```
-
-### Example 2:
-
-```html
-<h1 data-l10n-id="key1"></h1>
-```
-
-```properties
-key1 = Bonjour M<sup>me</sup> Fortier.
-```
-
-will produce:
-
-```html
-<h1 data-l10n-id="key1">Bonjour M<sup>me</sup> Fortier.</h1>
 ```
 
 ## Safety
 
-DOM Overlays sanitize elements and attributes allowing only a selected list of elements and selected list of attributes to be provided by the localizers.
+The DOM Overlays logic sanitizes all elements found in the translation before inserting them into the DOM. Only safe text-level elements are allowed by default. Their attributes are also sanitized to only allow safe translatable attributes like `title` or `alt`.
 
-This allows DOM Overlays to be secure against potentially malicious localization code, while allowing for translations to be more complete.
+When non-text-level functional elements are used in the translation, like `<img>`, `fluent-dom` will only try to match them against the source HTML if both the type and the value of the `data-l10n-name` attribute match the corresponding element defined in the source.
+
+This design secures `fluent-dom` against potentially malicious translations. At the same time it empowers the localizers and the developers to make the localized user experience more complete.
 
 ### Whitelisting additional attributes
 
-It is possible for a developer to white-list additional attributes to be allowed for localization on a particular element:
+Developers can allow additional attributes to be set by the translation via the `data-l10n-attrs` attribute. Its value should be a comma-separated list of attribute names.
 
 ```html
-<span data-l10n-id="key1">
-  <a href="https://www.mozilla.org" data-l10n-attrs="style" />
+<span data-l10n-id="privacy-note">
+  <a href="https://www.mozilla.org/privacy" data-l10n-attrs="style" />
 </span>
 ```
 
 ```properties
-key1 = Click <a title="Home page" style="font-weight: bold">here</a> to learn more.
+privacy-note = Read our <a title="Privacy Policy" style="font-weight: bold">privacy policy</a>.
 ```
 
 will produce:
 
 ```html
-<span data-l10n-id="key1">
-  Click <a href="https://www.mozilla.org" data-l10n-attrs="style" title="Home page" style="font-weight: bold">here</a> to learn more.
+<span data-l10n-id="privacy-note">
+  Read our <a href="https://www.mozilla.org/privacy" data-l10n-attrs="style" title="Privacy Policy" style="font-weight: bold">privacy policy</a>.
 </span>
 ```
-Using that shifts the responsibility for the safety of the widget onto the developer.
+
+Please note that using `data-l10n-attrs` shifts the responsibility for the safety of the widget onto the developer.
 
 ## Limitations
 
-At the moment DOM Overlays do not handle ordering of multiple elements of the same type, and they cannot be used to provide elements from the developer into the fragment, which are not whitelisted as text level semantics.
+The implementation of DOM overlays as of `fluent-dom` 0.2.0 is subject to the following limitations. We plan to address some of them in the future revisions of the feature.
 
-There's also no way to whitelist additional elements in the fragment the way one can do for attributes.
+  1. At the moment the identity of functional elements passed into the translation via `data-l10n-name` is not preserved. It's thus not possible to add event listeners to them.
 
-Those limitations are going to be addressed in the next revision of the API.
+  1. Nested markup is not allowed in either text-level elements or functional elements.
+
+  1. Text content from the translation currently replaces the entire children subtree of functional elements passed into the translation.
+
+  1. There's no way to allow additional elements to be defined in translations without putting them in the source HTML as functional elements.
