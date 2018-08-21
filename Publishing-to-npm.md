@@ -23,8 +23,8 @@ For patch releases, where only the `Z` in `X.Y.Z` changes, choose `Z` as `max(cu
  1. [Draft a new release](https://github.com/projectfluent/fluent.js/releases/new) on GitHub.
 
     - Use `package-name@X.Y.Z` for the tag name.
-    - Use `package-name X.Y.Z (Month DD, YYYY)` for the release title.
-    - Copy the relevant part of the CHANGELOG.
+    - Use `package-name X.Y.Z` for the release title.
+    - Copy the relevant part of the `CHANGELOG`.
     - Check the pre-release checkbox.
 
  1. Publish (still in the `package-name` directory).
