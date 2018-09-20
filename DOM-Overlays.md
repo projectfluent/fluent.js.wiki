@@ -48,19 +48,19 @@ Result:
 
 ```html
 <span data-l10n-id="privacy-note">
-  <a href="https://www.mozilla.org/privacy" />
+  <a data-l10n-name="priv" href="https://www.mozilla.org/privacy" />
 </span>
 ```
 
 ```properties
-privacy-note = Read our <a title="Privacy Policy">privacy policy</a>.
+privacy-note = Read our <a data-l10n-name="priv" title="Privacy Policy">privacy policy</a>.
 ```
 
 will produce:
 
 ```html
 <span data-l10n-id="privacy-note">
-  Read our <a href="https://www.mozilla.org/privacy" title="Privacy Policy">privacy policy</a>.
+  Read our <a data-l10n-name="priv" href="https://www.mozilla.org/privacy" title="Privacy Policy">privacy policy</a>.
 </span>
 ```
 
