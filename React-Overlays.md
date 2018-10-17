@@ -60,7 +60,7 @@ function parseMarkup(str) {
     ];
 }
 
-<LocalizationProvider messages={…} parseMarkup={parseMarkup}>
+<LocalizationProvider bundles={…} parseMarkup={parseMarkup}>
     <App />
 </LocalizationProvider>
 ```
