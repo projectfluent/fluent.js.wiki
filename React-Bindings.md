@@ -55,7 +55,7 @@ Sometimes it's useful to imperatively retrieve a translation rather than rely on
 ```javascript
 import 'fluent-intl-polyfill';
 import negotiateLanguages from 'fluent-langneg';
-import { MessageContext } from 'fluent';
+import { FluentBundle } from 'fluent';
 import { LocalizationProvider } from 'fluent-react';
 
 // Store all translations as a simple object which is available 
@@ -67,9 +67,9 @@ const MESSAGES_ALL = {
 };
 
 // A generator function responsible for building the sequence 
-// of MessageContext instances in the order of user's language
+// of FluentBundle instances in the order of user's language
 // preferences.
-function* generateMessages(userLocales) {
+function* generateBundles(userLocales) {
     // Choose locales that are best for the user.
     const currentLocales = negotiateLanguages(
         userLocales,
@@ -78,14 +78,14 @@ function* generateMessages(userLocales) {
     );
 
     for (const locale of currentLocales) {
-        const cx = new MessageContext(locale);
-        cx.addMessages(MESSAGES_ALL[locale]);
-        yield cx;
+        const bundle = new FluentBundle(locale);
+        bundle.addMessages(MESSAGES_ALL[locale]);
+        yield bundle;
     }
 }
 
 ReactDOM.render(
-    <LocalizationProvider messages={generateMessages(navigator.languages)}>
+    <LocalizationProvider bundles={generateBundles(navigator.languages)}>
         <div>
             <Localized id="hello">
                 <h1>Hello, world!</h1>
