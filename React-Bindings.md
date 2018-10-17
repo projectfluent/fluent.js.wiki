@@ -21,7 +21,7 @@ Learn more about the syntax by reading the [Fluent Syntax Guide](http://projectf
 
 1. negotiates the best language for the user; you can use `fluent-langneg` for this,
 2. fetches the translation files; you can bundle some translations with the app for sync access or load them asynchronously,
-3. creates an iterable of `MessageContext` instances; `MessageContext` is a class responsible for parsing and formatting translations; it is provided by the `fluent` package.  This iterable then needs to be passed as the `messages` prop to the [[LocalizationProvider]].
+3. creates an iterable of `FluentBundle` instances; `FluentBundle` is a class responsible for parsing and formatting translations; it is provided by the `fluent` package.  This iterable then needs to be passed as the `bundles` prop to the [[LocalizationProvider]].
 
 This setup allows the most flexibility when it comes to storing and loading user language preferences and translations on runtime. 
 
@@ -45,7 +45,7 @@ This allows the developer to use any DOM elements and other React Components. Th
 
 ## LocalizationProvider
 
-All `<Localized>` components need access to a translation store to which they subscribe.  The [[LocalizationProvider]] component implements the _provider_ pattern known from Redux to make translations available to all localized elements in the app without passing them explicitly. It expects a single prop, `messages`, which should be an iterable of `MessageContext` instance in the order of user's language preferences.
+All `<Localized>` components need access to a translation store to which they subscribe.  The [[LocalizationProvider]] component implements the _provider_ pattern known from Redux to make translations available to all localized elements in the app without passing them explicitly. It expects a single prop, `bundles`, which should be an iterable of `FluentBundle` instance in the order of user's language preferences.
 
 Sometimes it's useful to imperatively retrieve a translation rather than rely on the declarative `<Localized />` API. Good examples of this are the `window.alert` and `window.confirm` functions.  It's possible to connect any component to its enclosing `LocalizationProvider` using the [[withLocalization]] higher-order component (HOC).
 
