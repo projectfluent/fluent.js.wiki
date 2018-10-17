@@ -2,43 +2,43 @@ In `fluent-react`, all `<Localized>` components need access to an instance of th
 
 ```javascript
 ReactDOM.render(
-    <LocalizationProvider messages={…}>
+    <LocalizationProvider bundles={…}>
         …
     </LocalizationProvider>,
     document.getElementById('root')
 );
 ```
 
-The `LocalizationProvider` component takes one prop: `messages`.  It should be an iterable of `MessageContext` instances in order of the user's preferred languages.  The `MessageContext` instances will be used by `Localization` to format translations.  If a translation is missing in one instance, `Localization` will fall back to the next one.
+The `LocalizationProvider` component takes one prop: `bundles`.  It should be an iterable of `FluentBundle` instances in order of the user's preferred languages.  The `FluentBundle` instances will be used by `Localization` to format translations.  If a translation is missing in one instance, `Localization` will fall back to the next one.
 
-In its simplest form, `messages` can be an array:
+In its simplest form, `bundles` can be an array:
 
 ```javascript
-function generateMessages(currentLocales) {
+function generateBundles(currentLocales) {
     return currentLocales.map(locale => {
-        const cx = new MessageContext(locale);
-        cx.addMessages(MESSAGES_ALL[locale]);
-        return cx;
+        const bundle = new FluentBundle(locale);
+        bundle.addMessages(MESSAGES_ALL[locale]);
+        return bundle;
     });
 }
 
-<LocalizationProvider messages={generateMessages(['en-US'])}>
+<LocalizationProvider bundles={generateBundles(['en-US'])}>
     …
 </LocalizationProvider>,
 ```
 
-In order to avoid having to create all `MessageContext` instances for all locales up front, it's a good idea to make `messages` an iterator.  The `Localization` class will iterate over it (caching the items it yields) in case fallback is required.
+In order to avoid having to create all `FluentBundle` instances for all locales up front, it's a good idea to make `bundles` an iterator.  The `Localization` class will iterate over it (caching the items it yields) in case fallback is required.
 
 ```javascript
-export function* generateMessages(currentLocales) {
+export function* generateBundles(currentLocales) {
     for (const locale of currentLocales) {
-        const cx = new MessageContext(locale);
-        cx.addMessages(MESSAGES_ALL[locale]);
-        yield cx;
+        const bundle = new FluentBundle(locale);
+        bundle.addBundles(MESSAGES_ALL[locale]);
+        yield bundle;
     }
 }
 
-<LocalizationProvider messages={generateMessages(['en-US'])}>
+<LocalizationProvider messages={generateBundles(['en-US'])}>
     …
 </LocalizationProvider>,
 ```
@@ -46,9 +46,9 @@ export function* generateMessages(currentLocales) {
 [context]: https://facebook.github.io/react/docs/context.html
 
 
-## The `messages` iterable
+## The `bundles` iterable
 
-The design of the `LocalizationProvider` requires a little bit of work from the developer.  The `messages` iterable needs to be created manually.  This is intentional: it gives the most control to the developer with regards to the
+The design of the `LocalizationProvider` requires a little bit of work from the developer.  The `bundles` iterable needs to be created manually.  This is intentional: it gives the most control to the developer with regards to the
 following three areas:
 
  - translations - the developer decides where translations are stored and
@@ -56,11 +56,11 @@ following three areas:
  - language negotiation - the developer decides which factors are taken into
    account for the purpose of the language negotiation, as well as how exactly
    it's being done (we recommend [fluent-langneg][]),
- - custom extensions - the developer can pass options to the `MessageContext`
+ - custom extensions - the developer can pass options to the `FluentBundle`
    constructor to configure its behavior or to define functions available to
    translations.
 
-In the future we might end up providing ready-made generators of the `messages` iterable for the most common scenarios.
+In the future we might end up providing ready-made generators of the `bundles` iterable for the most common scenarios.
 
 One limitation of the current design is that in asynchronous scenarios, all translations (including any fallback) must be fetched at once before `<LocalizationProvider>` is rendered.  See the `*-async` examples in the `examples/` directory for more information.
 
