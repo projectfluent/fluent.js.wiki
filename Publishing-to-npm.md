@@ -29,7 +29,7 @@ For patch releases, where only the `Z` in `X.Y.Z` changes, choose `Z` as `max(cu
 
  1. Publish (still in the `package-name` directory).
 
-        $ make clean && make dist
+        $ make dist
         $ npm publish
 
  1. (Only if publishing an older version from a branch) Add the `latest` tag to the latest mainline version. For instance, if publishing a `0.4.x` version, make sure the newest `0.6.x` version is tagged as `latest`:
