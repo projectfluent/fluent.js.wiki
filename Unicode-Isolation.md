@@ -38,7 +38,7 @@ With isolation, the forward slash is displayed correctly:
 <details>
 <summary>Click here to verify if your browser renders the example correctly.</summary>
 For reference, here's what the above two examples should look like:
-
+![](https://user-images.githubusercontent.com/265818/47489895-e7522c80-d847-11e8-9cee-95c816935eaa.png)
 </details>
 
 
