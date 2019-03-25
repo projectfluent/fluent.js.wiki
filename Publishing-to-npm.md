@@ -4,10 +4,6 @@ Individual Fluent packages are available on npm under their names.  On this page
 
 To publish new versions, log in to npm with `npm login`.
 
-### Version numbers
-
-For patch releases, where only the `Z` in `X.Y.Z` changes, choose `Z` as `max(current Z of fluent-syntax (JS), current Z of fluent.syntax (Python)) + 1`.
-
 ### Publishing new versions
 
  1. Change the current directory.
