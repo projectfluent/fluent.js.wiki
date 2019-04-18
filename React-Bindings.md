@@ -27,7 +27,7 @@ This setup allows the most flexibility when it comes to storing and loading user
 
 In most of the cases you'll want to install the following packages:
 
-    npm install fluent fluent-langneg fluent-intl-polyfill fluent-react
+    npm install fluent fluent-langneg fluent-react intl-pluralrules
 
 
 ## Wrapped components
