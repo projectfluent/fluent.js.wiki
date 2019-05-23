@@ -26,4 +26,4 @@ To publish new versions, log in to npm with `npm login`.
  1. Publish (still in the `package-name` directory).
 
         $ make dist
-        $ npm publish
+        $ npm publish --access public
