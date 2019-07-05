@@ -380,7 +380,7 @@ See the [official documentation](https://projectfluent.org/fluent/guide/) if you
 
 ### Use Semantic Identifiers
 
-This social contract is established by the selection of a unique identifier, called `l10n-id`, which carries a promise of being used in a particular place to carry a particular meaning.
+I mentioned earlier that, at Mozilla, we had defined a "social contract" between developers and localizers. This social contract is established by the selection of a unique identifier, called `l10n-id` (for *localization identifier*), which carries a promise of being used in a particular place to carry a particular meaning.
 
 You should consider the `l10n-id` as a variable name. If the meaning of the content changes, then you should also change the ID. This will notify localizers that the content is different from before and that a new translation is needed. However, if you make minor changes (fix a typo, make a change that keeps the same meaning) you should instead keep the same ID.
 
