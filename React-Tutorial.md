@@ -171,7 +171,7 @@ locale/
         content.ftl
 ```
 
-Loading translations from files is a simple matter of using `fetch` or whichever network tool you like. `.ftl` files are simple text files, and the Fluent parser will take care of understanding these for you. Here's a bit of code that I wrote for Pontoon's new Translate page:
+Loading translations from files is a simple matter of using `fetch` or whichever network tool you like. `.ftl` files are simple text files, and the Fluent parser will take care of understanding these for you. Here's an example of a function that fetches a locale file:
 
 ```jsx
 async function getMessages(locale) {
@@ -198,7 +198,7 @@ async function generateBundles() {
 
 ### Aside on Automatic String Extraction
 
-If you're like me, you would be thinking: there has got to be an automated system out there to turn my `<Localized>` elements into some `.ftl` files. Well, it turns out that the Fluent ecosystem is very young, and there is only just one such system at the moment. Udacity has created [fluent-react-utils](https://github.com/udacity/fluent-react-utils), which has a [string extraction](https://github.com/udacity/fluent-react-utils#string-extraction) feature. Be wary though that this is an extremely difficult thing to implement, and I can't guarantee that it will work in all cases. We chose not to use such a tool for Pontoon, and maintain our reference files manually.
+If you're like me, you would be thinking: there has got to be an automated system out there to turn my `<Localized>` elements into some `.ftl` files. Well, it turns out that the Fluent ecosystem is very young, and there is only just one such system at the moment. Udacity has created [fluent-react-utils](https://github.com/udacity/fluent-react-utils), which has a [string extraction](https://github.com/udacity/fluent-react-utils#string-extraction) feature. Be wary though that this is an extremely difficult thing to implement, and I can't guarantee that it will work in all cases. At Mozilla we chose not to use such a tool, and maintain our reference files manually.
 
 
 ## Falling Back
