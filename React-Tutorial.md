@@ -4,6 +4,8 @@
 
 Fluent is a localization technology, aimed at becoming a standard, used at Mozilla to replace older, less powerful localization tools. It is made for localizing software, and has various implementations, including one for React.
 
+This tutorial is going to walk you through setting up and using Fluent to translate your React-based web application.
+
 When dealing with localization, there are lots of decisions that need to be made:
 
 - What language will I show the user?
@@ -11,8 +13,6 @@ When dealing with localization, there are lots of decisions that need to be made
 - Where should I put the translation files?
 
 Fluent developers decided that they would not make these decisions for you. Thus getting started with Fluent is a tad difficult, as it requires that you set those things up. The good news is, there are tools to help you make that easier.
-
-This tutorial is going to walk you through setting up and using Fluent to translate your React-based web application.
 
 
 ## Installation
