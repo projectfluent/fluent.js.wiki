@@ -1,4 +1,4 @@
-Individual Fluent packages are available on npm under their names.  On this page, `package-name` is used as a placeholder for the actual name. In practice, it will be `fluent`, `fluent-syntax`, `fluent-react` etc.
+Individual Fluent packages are available on npm under their names.  On this page, `<NAME>` is used as a placeholder for the actual name. In practice, it will be `bundle`, `syntax`, `react` etc.
 
 ### Setup
 
@@ -8,22 +8,22 @@ To publish new versions, log in to npm with `npm login`.
 
  1. Change the current directory.
 
-        $ cd package-name
+        $ cd fluent-<NAME>
 
  1. Update `package.json` and `CHANGELOG.md`.
  1. Commit and push.
 
-        $ git commit -m "package-name X.Y.X"
+        $ git commit -m "@fluent/<NAME> X.Y.X"
         $ git push
 
  1. [Draft a new release](https://github.com/projectfluent/fluent.js/releases/new) on GitHub.
 
-    - Use `package-name@X.Y.Z` for the tag name.
-    - Use `package-name X.Y.Z` for the release title.
+    - Use `@fluent/<NAME>@X.Y.Z` for the tag name.
+    - Use `@fluent/<NAME> X.Y.Z` for the release title.
     - Copy the relevant part of the `CHANGELOG`.
     - Check the pre-release checkbox.
 
- 1. Publish (still in the `package-name` directory).
+ 1. Publish (still in the `fluent-<NAME>` directory).
 
         $ make dist
         $ npm publish --access public
