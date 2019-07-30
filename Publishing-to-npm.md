@@ -1,4 +1,4 @@
-Individual Fluent packages are available on npm under their names.  On this page, `<NAME>` is used as a placeholder for the actual name. In practice, it will be `bundle`, `syntax`, `react` etc.
+Individual Fluent packages are available on npm under the `@fluent` scope.  On this page, `<NAME>` is used as a placeholder for the actual name. In practice, it will be `bundle`, `syntax`, `react` etc.
 
 ### Setup
 
