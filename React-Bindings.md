@@ -60,7 +60,7 @@ import { LocalizationProvider, ReactLocalization } from '@fluent/react';
 
 // Store all translations as a simple object which is available 
 // synchronously and bundled with the rest of the code.
-const MESSAGES_ALL = {
+const RESOURCES = {
     'fr': new FluentResource('hello = Salut le monde !'),
     'en-US': new FluentResource('hello = Hello, world!'),
     'pl': new FluentResource('hello = Witaj świecie!'),
@@ -79,7 +79,7 @@ function* generateBundles(userLocales) {
 
     for (const locale of currentLocales) {
         const bundle = new FluentBundle(locale);
-        bundle.addResource(MESSAGES_ALL[locale]);
+        bundle.addResource(RESOURCES[locale]);
         yield bundle;
     }
 }
