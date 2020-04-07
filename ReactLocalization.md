@@ -26,7 +26,10 @@ In order to avoid having to create all `FluentBundle` instances for all locales 
 function* generateBundles(currentLocales) {
     for (const locale of currentLocales) {
         const bundle = new FluentBundle(locale);
-        bundle.addResource(RESOURCES[locale]);
+        for (const file of FILES[locale]) {
+            const resource = new FluentResource(file);
+            bundle.addResource(resource);
+        }
         yield bundle;
     }
 }
