@@ -10,7 +10,10 @@ In the simplest scenario, the iterable of `FluentBundles` passed into `ReactLoca
 function generateBundles(currentLocales) {
     return currentLocales.map(locale => {
         const bundle = new FluentBundle(locale);
-        bundle.addResource(RESOURCES[locale]);
+        for (const file of FILES[locale]) {
+            const resource = new FluentResource(file);
+            bundle.addResource(resource);
+        }
         return bundle;
     });
 }
