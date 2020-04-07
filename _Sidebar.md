@@ -7,6 +7,7 @@
 [[React Bindings]]<br>
 [[&lt;Localized&gt;|Localized]]<br>
 [[&lt;LocalizationProvider&gt;|LocalizationProvider]]<br>
+[[ReactLocalization]]<br>
 [[withLocalization()|withLocalization]]<br>
 [[React Overlays]]<br>
 [[React Tutorial]]<br>
