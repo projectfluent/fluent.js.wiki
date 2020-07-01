@@ -21,7 +21,6 @@ To publish new versions, log in to npm with `npm login`.
     - Use `@fluent/<NAME>@X.Y.Z` for the tag name.
     - Use `@fluent/<NAME> X.Y.Z` for the release title.
     - Copy the relevant part of the `CHANGELOG`.
-    - Check the pre-release checkbox.
 
  1. Publish (still in the `fluent-<NAME>` directory).
 
