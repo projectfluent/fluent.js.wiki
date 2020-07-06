@@ -9,6 +9,7 @@
 [[&lt;Localized&gt;|Localized]]<br>
 [[&lt;LocalizationProvider&gt;|LocalizationProvider]]<br>
 [[ReactLocalization]]<br>
-[[withLocalization()|withLocalization]]<br>
+[[useLocalization]]<br>
+[[withLocalization]]<br>
 [[React Overlays]]<br>
 [[React Tutorial]]<br>
