@@ -64,7 +64,7 @@ Translations can include simple HTML markup. `@fluent/react` will match them wit
 
 ## Declarative and Imperative APIs
 
-Using `<Localized>` makes your code more declarative. `@fluent/react` will automatically respond to the browser's language changes and re-translate all `<Localized>` elements. For cases when a one-off translation is sufficient (e.g. in a modal window or a push notification) you may want to use the [[withLocalization]] decorator.
+Using `<Localized>` makes your code more declarative. `@fluent/react` will automatically respond to the browser's language changes and re-translate all `<Localized>` elements. For cases when a one-off translation is sufficient (e.g. in a modal window or a push notification) you may want to use the [[withLocalization]] decorator or the [[useLocalization]] hook.
 
 The declarative nature of `<Localized>` synergizes well with other declarative components. For instance, it's easy to localize the document's title by combining [`react-document-title`](https://github.com/gaearon/react-document-title) and `<Localized>`.
 
