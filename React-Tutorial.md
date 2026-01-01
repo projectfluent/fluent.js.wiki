@@ -185,13 +185,13 @@ Let's now use that knowledge to update the previous code example:
 ```jsx
 const LOCALES_ALL = ['fr', 'en-US'];
 
-async function generateBundles() {
-    return LOCALES_ALL.map(locale => {
+function generateBundles() {
+    return Promise.all(LOCALES_ALL.map(async (locale) => {
         const translations = await getMessages(locale);
         const bundle = new FluentBundle(locale);
         bundle.addResource(new FluentResource(translations));
         return bundle;
-    });
+    }));
 }
 ```
 
@@ -320,13 +320,13 @@ async function getMessages(locale) {
 
 
 // Generate bundles for each locale.
-async function generateBundles() {
-    return languages.map(locale => {
+function generateBundles() {
+    return Promise.all(languages.map(async (locale) => {
         const translations = await getMessages(locale);
         const bundle = new FluentBundle(locale);
         bundle.addResource(new FluentResource(translations));
         return bundle;
-    });
+    }));
 }
 
 
