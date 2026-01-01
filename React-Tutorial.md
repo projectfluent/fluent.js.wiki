@@ -20,28 +20,27 @@ Fluent developers decided that they would not make these decisions for you. Thus
 Let's get started and install the tools we're going to need for this tutorial:
 
 ```bash
-npm install --save fluent fluent-langneg fluent-react intl-pluralrules
+npm install --save @fluent/bundle @fluent/langneg @fluent/react
 # OR
-yarn add fluent fluent-langneg fluent-react intl-pluralrules
+yarn add @fluent/bundle @fluent/langneg @fluent/react
 ```
 
 Here's what each one is for:
 
-- [`fluent`](https://www.npmjs.com/package/fluent) is the core Fluent JavaScript library, that will parse your language files and format translations. 
-- [`fluent-langneg`](https://www.npmjs.com/package/fluent-langneg) is a tool to choose which language to show a user, based on their browser's configuration and a list of supported locales. 
-- [`intl-pluralrules`](https://www.npmjs.com/package/intl-pluralrules) contains polyfills for the [Plural Rules Internationalization API](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/PluralRules) that shipped in recent versions of our favorites browsers. 
-- And finaly [`fluent-react`](https://www.npmjs.com/package/fluent-react) provides React bindings for all things Fluent. It is responsible for replacing your application's content with localized strings.
+- [`@fluent/bundle`](https://www.npmjs.com/package/@fluent/bundle) is the core Fluent JavaScript library, that will parse your language files and format translations. 
+- [`@fluent/langneg`](https://www.npmjs.com/package/@fluent/langneg) is a tool to choose which language to show a user, based on their browser's configuration and a list of supported locales. 
+- And finaly [`@fluent/react`](https://www.npmjs.com/package/@fluent/react) provides React bindings for all things Fluent. It is responsible for replacing your application's content with localized strings.
 
 I'm going to work from the bottom-up for this tutorial. First we'll mark a string as localizable, and then we're going to work upwards until we get to a point where the string is shown in the language your user favors.
 
 
 ## Localizing Content
 
-The very first step is to mark a piece of content as localizable. We're going to use `fluent-react` here, as it exposes a simple-to-use `Localized` component that does just that:
+The very first step is to mark a piece of content as localizable. We're going to use `@fluent/react` here, as it exposes a simple-to-use `Localized` component that does just that:
 
 ```jsx
 import React from 'react';
-import { Localized } from 'fluent-react';
+import { Localized } from '@fluent/react';
 
 export default class HelloWorld extends React.Component {
     render() {
@@ -63,7 +62,7 @@ Now that we have some localizable content, we need to wrap it in a localization 
 
 ```jsx
 import React from 'react';
-import { LocalizationProvider } from 'fluent-react';
+import { LocalizationProvider } from '@fluent/react';
 
 export default class App extends React.Component {
     render() {
@@ -83,7 +82,7 @@ The `LocalizationProvider` component takes an ordered list of bundles (a bundle 
 We now need to provide bundles to our application. A bundle (an instance of `FluentBundle`) is a collection of messages for a locale, each message being a localized content in that locale. Let's start by building a naive list of bundles:
 
 ```jsx
-import { FluentBundle } from 'fluent';
+import { FluentBundle, FluentResource } from '@fluent/bundle';
 
 const MESSAGES_ALL = {
     'en-US': 'hello-world = Hello, World!',
@@ -94,7 +93,7 @@ const LOCALES_ALL = ['fr', 'en-US'];
 function generateBundles() {
     return LOCALES_ALL.map(locale => {
         const bundle = new FluentBundle(locale);
-        bundle.addMessages(MESSAGES_ALL[locale]);
+        bundle.addResource(new FluentResource(MESSAGES_ALL[locale]));
         return bundle;
     });
 }
@@ -104,8 +103,8 @@ With this, we can now pass our localized content to our application. The order o
 
 ```jsx
 import React from 'react';
-import { FluentBundle } from 'fluent';
-import { LocalizationProvider, Localized } from 'fluent-react';
+import { FluentBundle, FluentResource } from '@fluent/bundle';
+import { LocalizationProvider, Localized } from '@fluent/react';
 
 
 const MESSAGES_ALL = {
@@ -117,7 +116,7 @@ const LOCALES_ALL = ['fr', 'en-US'];
 function generateBundles() {
     return LOCALES_ALL.map(locale => {
         const bundle = new FluentBundle(locale);
-        bundle.addMessages(MESSAGES_ALL[locale]);
+        bundle.addResource(new FluentResource(MESSAGES_ALL[locale]));
         return bundle;
     });
 }
@@ -190,7 +189,7 @@ async function generateBundles() {
     return LOCALES_ALL.map(locale => {
         const translations = await getMessages(locale);
         const bundle = new FluentBundle(locale);
-        bundle.addMessages(translations);
+        bundle.addResource(new FluentResource(translations));
         return bundle;
     });
 }
@@ -207,7 +206,7 @@ You might have noticed that we pass a list of bundles to the `LocalizationProvid
 
 For example, say your app is translated into several variants of Spanish: `es-ES` (Spain) and `es-AR` (Argentina). When a user from Argentina uses your application, you'll want to show them strings in `es-AR`. But if a string is not translated, instead of showing the English string, it is probably better to check if that string exists in `es-ES` and show that instead. Chances are it will be a much better experience for your user.
 
-Here's an example to show you how the fallback system works with `fluent-react`. First the updated component, with new strings:
+Here's an example to show you how the fallback system works with `@fluent/react`. First the updated component, with new strings:
 
 ```jsx
 function HelloWorld() {
@@ -261,15 +260,15 @@ And this is crazy…
 
 Italian only has the first translated string, that one is displayed as expected. For the second one, it will fallback to the second locale, French, and find a result. For the third one, Italian doesn't have it, neither does French, it will thus fall back to the English.
 
-__Note__: A rule of thumb is to always have your reference locale as the last element of the locales list, because that one should always have all strings. When a string is missing entirely, `fluent-react` will show the content of your `Localized` component, but without doing anything on it. So if your string requires some computations, or has variables, they will be shown as-is to the user, which I assume you want to avoid.
+__Note__: A rule of thumb is to always have your reference locale as the last element of the locales list, because that one should always have all strings. When a string is missing entirely, `@fluent/react` will show the content of your `Localized` component, but without doing anything on it. So if your string requires some computations, or has variables, they will be shown as-is to the user, which I assume you want to avoid.
 
 
 ## Language Negotiation
 
-It's great to have translated content, but it's useless if we can't determine which locale to serve the user. This is where language negotiation comes into play. There are many ways to do it though, so I'll present only the most common use case. It's simple: we use whatever the browser says are the user's favorite locales. That is easy to do with `fluent-langneg`: 
+It's great to have translated content, but it's useless if we can't determine which locale to serve the user. This is where language negotiation comes into play. There are many ways to do it though, so I'll present only the most common use case. It's simple: we use whatever the browser says are the user's favorite locales. That is easy to do with `@fluent/langneg`: 
 
 ```jsx
-import { negotiateLanguages } from 'fluent-langneg';
+import { negotiateLanguages } from '@fluent/langneg';
 
 const languages = negotiateLanguages(
     navigator.languages,
@@ -289,15 +288,15 @@ The `negotiateLanguages` function will create an ordered list of locales based o
 
 ## Summary
 
-With this, you should now understand the most important parts of localizing an application with Fluent and `fluent-react`. Create localizable content with `Localized`, assign an identifier to each piece of content, create a context that contains the translations for each supported locale, in the order you want them shown. That's it!
+With this, you should now understand the most important parts of localizing an application with Fluent and `@fluent/react`. Create localizable content with `Localized`, assign an identifier to each piece of content, create a context that contains the translations for each supported locale, in the order you want them shown. That's it!
 
 Let's take a look at a complete example using everything we've seen so far:
 
 ```jsx
 import React from 'react';
-import { FluentBundle } from 'fluent';
-import { negotiateLanguages } from 'fluent-langneg';
-import { LocalizationProvider, Localized } from 'fluent-react';
+import { FluentBundle, FluentResource } from 'fluent';
+import { negotiateLanguages } from '@fluent/langneg';
+import { LocalizationProvider, Localized } from '@fluent/react';
 
 
 // List all available locales.
@@ -325,7 +324,7 @@ async function generateBundles() {
     return languages.map(locale => {
         const translations = await getMessages(locale);
         const bundle = new FluentBundle(locale);
-        bundle.addMessages(translations);
+        bundle.addResource(new FluentResource(translations));
         return bundle;
     });
 }
@@ -360,7 +359,7 @@ function App() {
 
 ### Localizing Attributes
 
-Localizing attributes of any React component is fairly easy with `fluent-react`: 
+Localizing attributes of any React component is fairly easy with `@fluent/react`: 
 
 ```jsx
 <Localized id='my-message' attrs={ { title: true } }>
